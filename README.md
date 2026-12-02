@@ -73,6 +73,11 @@ This project is a front-end demonstration. Cart and order information are stored
 
 GitHub: [Ayush11-exe](https://github.com/Ayush11-exe)
 
+## 🔗 Project Links
+
+- **Live Website:** https://helpful-cactus-073a8c.netlify.app
+- **GitHub Repository:** https://github.com/Ayush11-exe/CRAVIO
+
 ---
 
 *CRAVIO — Delicious food. Delivered with love.*
