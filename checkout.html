@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | CRAVIO</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #FFF9F5;
+        }
+
+        .checkout-page {
+            padding: 50px 8%;
+        }
+
+        .checkout-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .checkout-heading h1 {
+            font-size: 36px;
+        }
+
+        .checkout-heading span {
+            color: #FF4D4D;
+        }
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 35px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .checkout-box {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px #00000008;
+        }
+
+        .checkout-box h2 {
+            margin-bottom: 22px;
+        }
+
+        .checkout-form input,
+        .checkout-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 17px;
+            border: 1px solid #e5e5e5;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .checkout-form textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        .checkout-form input:focus,
+        .checkout-form textarea:focus {
+            outline: none;
+            border-color: #FF4D4D;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-item p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 17px 0;
+        }
+
+        .bill-total {
+            border-top: 1px solid #ddd;
+            padding-top: 18px;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 15px;
+            background: #FF4D4D;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .place-order-btn:hover {
+            background: #e63e3e;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #FF4D4D;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .empty-checkout {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        @media(max-width: 750px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-heading h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">CRAVIO<span>.</span></div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#restaurants">Restaurants</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+        </ul>
+
+        <a href="index.html" class="nav-btn">Back to Home</a>
+    </nav>
+</header>
+
+<main class="checkout-page">
+
+    <a href="index.html" class="back-link">← Continue Shopping</a>
+
+    <div class="checkout-heading">
+        <h1>Complete Your <span>Order</span></h1>
+        <p>Just a few details before your delicious food arrives.</p>
+    </div>
+
+    <div class="checkout-container">
+
+        <!-- CUSTOMER DETAILS -->
+        <section class="checkout-box">
+
+            <h2>Delivery Details 📍</h2>
+
+            <form class="checkout-form" id="checkout-form">
+
+                <input type="text" id="customer-name"
+                    placeholder="Full Name" required>
+
+                <input type="tel" id="customer-phone"
+                    placeholder="Phone Number" required
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    title="Enter a 10-digit phone number">
+
+                <textarea id="customer-address"
+                    placeholder="Complete Delivery Address"
+                    required></textarea>
+
+                <button type="submit" class="place-order-btn">
+                    Place Order →
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- ORDER SUMMARY -->
+        <section class="checkout-box">
+
+    <h2>Your Order 🛒</h2>
+
+    <div id="checkout-items"></div>
+
+    <!-- COUPON INPUT -->
+    <div class="coupon-area">
+        <h3>Have a coupon code?</h3>
+
+        <div class="coupon-input">
+            <input
+                type="text"
+                id="coupon-code"
+                placeholder="Enter coupon code"
+            >
+            <button type="button" onclick="applyCoupon()">Apply</button>
+        </div>
+
+        <p id="coupon-message"></p>
+    </div>
+
+    <div class="bill-row">
+        <span>Subtotal</span>
+        <strong>₹<span id="checkout-subtotal">0</span></strong>
+    </div>
+
+    <div class="bill-row">
+        <span>Delivery Fee</span>
+        <strong>₹<span id="delivery-fee">0</span></strong>
+    </div>
+
+    <div class="bill-row">
+        <span>Discount</span>
+        <strong>-₹<span id="checkout-discount">0</span></strong>
+    </div>
+
+    <div class="bill-row bill-total">
+        <span>Total</span>
+        <strong>₹<span id="checkout-total">0</span></strong>
+    </div>
+
+</section>
+
+    </div>
+
+</main>
+
+<script>
+    const cart = JSON.parse(localStorage.getItem("cravioCart")) || [];
+
+    const checkoutItems = document.getElementById("checkout-items");
+
+    let subtotal = 0;
+    let discount = 0;
+    let appliedCoupon = "";
+    const delivery = cart.length > 0 ? 30 : 0;
+
+    // DISPLAY CART ITEMS
+
+    if (cart.length === 0) {
+
+        checkoutItems.innerHTML = `
+            <div class="empty-checkout">
+                <h3>Your cart is empty!</h3>
+                <p>Add something delicious first.</p>
+                <a href="index.html" class="back-link">Explore Food</a>
+            </div>
+        `;
+
+        document.querySelector(".place-order-btn").disabled = true;
+
+    } else {
+
+        cart.forEach(item => {
+
+            const itemTotal = item.price * item.quantity;
+
+            subtotal += itemTotal;
+
+            checkoutItems.innerHTML += `
+                <div class="order-item">
+                    <div>
+                        <strong>${item.name}</strong>
+                        <p>${item.size} × ${item.quantity}</p>
+                    </div>
+
+                    <strong>₹${itemTotal}</strong>
+                </div>
+            `;
+
+        });
+
+    }
+
+    // BILL CALCULATION
+
+    function updateBill() {
+
+        document.getElementById("checkout-subtotal").textContent = subtotal;
+        document.getElementById("delivery-fee").textContent = delivery;
+        document.getElementById("checkout-discount").textContent = discount;
+
+        document.getElementById("checkout-total").textContent =
+            Math.max(0, subtotal + delivery - discount);
+
+    }
+
+    updateBill();
+
+
+    // APPLY COUPON
+
+    function applyCoupon() {
+
+        const input = document.getElementById("coupon-code");
+        const message = document.getElementById("coupon-message");
+
+        const code = input.value.trim().toUpperCase();
+
+        discount = 0;
+        appliedCoupon = "";
+
+        if (code === "CRAVIO50") {
+
+            const orders = JSON.parse(localStorage.getItem("cravioOrders")) || [];
+
+            if (orders.length > 0) {
+                message.textContent = "This coupon is only valid for your first order!";
+                updateBill();
+                return;
+            }
+
+            discount = Math.round(subtotal * 0.50);
+            appliedCoupon = code;
+
+        }
+
+        else if (code === "WEEKEND30") {
+
+            discount = Math.round(subtotal * 0.30);
+            appliedCoupon = code;
+
+        }
+
+        else if (code === "FREEDEL") {
+
+            if (subtotal < 499) {
+                message.textContent = "FREEDEL is valid on orders above ₹499.";
+                updateBill();
+                return;
+            }
+
+            discount = delivery;
+            appliedCoupon = code;
+
+        }
+
+        else {
+
+            message.textContent = "Invalid coupon code. Please try again!";
+            updateBill();
+            return;
+
+        }
+
+        message.textContent = "Coupon " + code + " applied successfully! 🎉";
+
+        updateBill();
+
+    }
+
+
+    // DEMO ORDER CONFIRMATION
+
+    document.getElementById("checkout-form").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+
+        const name = document.getElementById("customer-name").value.trim();
+
+        const finalTotal = subtotal + delivery - discount;
+
+        const order = {
+
+            id: "CRV-" + Date.now().toString().slice(-6),
+
+            name: name,
+
+            itemCount: cart.reduce((sum, item) => sum + item.quantity, 0),
+
+            subtotal: subtotal,
+
+            delivery: delivery,
+
+            discount: discount,
+
+            coupon: appliedCoupon,
+
+            total: finalTotal,
+
+            date: new Date().toLocaleString("en-IN"),
+
+            items: cart.map(item => ({ ...item }))
+
+        };
+
+        // Save latest order
+
+        localStorage.setItem("cravioLastOrder", JSON.stringify(order));
+
+        // Save order history
+
+        const orders = JSON.parse(localStorage.getItem("cravioOrders")) || [];
+
+        orders.push(order);
+
+        localStorage.setItem("cravioOrders", JSON.stringify(orders));
+
+        // Clear cart
+
+        localStorage.removeItem("cravioCart");
+
+        // Open confirmation page
+
+        window.location.href = "order-success.html";
+
+    });
+
+</script>
+</body>
+</html>

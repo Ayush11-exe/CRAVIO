@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cravio | Delicious Food Delivered</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR START -->
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            CRAVIO<span>.</span>
+        </div>
+
+        <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#restaurants">Restaurants</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="orders.html">My Orders</a></li>
+</ul>
+
+        <a href="#restaurants" class="nav-btn">Order Now</a>
+
+    </nav>
+
+</header>
+<!-- HERO SECTION START -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">🍕 FRESH FOOD, HAPPY MOOD</span>
+
+        <h1>
+            Delicious Food,
+            <span>Delivered Fast.</span>
+        </h1>
+
+        <p>
+            Craving something delicious? Explore your favourite
+            meals and get them delivered straight to your doorstep.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#restaurants" class="primary-btn">Explore Food →</a>
+            <a href="#offers" class="secondary-btn">View Offers</a>
+        </div>
+
+        <div class="hero-info">
+            <div>
+                <h3>500+</h3>
+                <p>Food Items</p>
+            </div>
+
+            <div>
+                <h3>100+</h3>
+                <p>Restaurants</p>
+            </div>
+
+            <div>
+                <h3>4.9★</h3>
+                <p>Customer Rating</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="images/hero-food.png" alt="Delicious assorted food served on a table">
+    </div>
+
+</section>
+<!-- FOOD CATEGORIES START -->
+
+<section class="categories" id="categories">
+  <div class="section-heading">
+    <span>EXPLORE OUR MENU</span>
+    <h2>What's on Your <span>Mind?</span></h2>
+    <p>Discover something delicious for every craving.</p>
+  </div>
+
+  <div class="category-container">
+
+    <!-- PIZZA -->
+<a href="pizza-palace.html" class="category-card">
+    <div class="category-icon">🍕</div>
+    <h3>Pizza</h3>
+</a>
+
+<!-- BURGERS -->
+<a href="burger-hub.html" class="category-card">
+    <div class="category-icon">🍔</div>
+    <h3>Burgers</h3>
+</a>
+
+<!-- INDIAN -->
+<a href="spice-route.html" class="category-card">
+    <div class="category-icon">🍛</div>
+    <h3>Indian</h3>
+</a>
+
+<!-- CHINESE -->
+<a href="dragon-bowl.html" class="category-card">
+    <div class="category-icon">🍜</div>
+    <h3>Chinese</h3>
+</a>
+
+<!-- DESSERTS -->
+<a href="sweet-treats.html" class="category-card">
+    <div class="category-icon">🍰</div>
+    <h3>Desserts</h3>
+</a>
+
+<!-- HEALTHY FOOD -->
+<a href="healthy-food.html" class="category-card">
+    <div class="category-icon">🥗</div>
+    <h3>Healthy Food</h3>
+</a>
+
+<!-- BEVERAGES -->
+<a href="beverages.html" class="category-card">
+    <div class="category-icon">🥤</div>
+    <h3>Beverages</h3>
+</a>
+  </div>
+</section>
+<!-- FOOD CATEGORIES END -->
+<!-- RESTAURANTS SECTION START -->
+
+<!-- FEATURED RESTAURANTS -->
+<section class="restaurants" id="restaurants">
+
+    <div class="section-heading">
+        <span class="section-tag">EXPLORE OUR PARTNERS</span>
+        <h2>Featured <span>Restaurants</span></h2>
+        <p>Discover delicious food from our favourite kitchens.</p>
+    </div>
+<div class="restaurant-search">
+    <input
+    type="text"
+    id="restaurantSearch"
+    placeholder="🔎 Search restaurants or food..."
+    >
+</div>
+<div id="globalSearchResults" class="global-search-results"></div>
+    <div class="restaurant-container">
+
+        <!-- PIZZA PALACE -->
+        <a href="pizza-palace.html" class="restaurant-card">
+
+            <img src="images/restaurant1.png" alt="Pizza Palace">
+
+            <div class="restaurant-details">
+                <div class="restaurant-title">
+                    <h3>Pizza Palace</h3>
+                    <span class="restaurant-rating">⭐ 4.8</span>
+                </div>
+
+                <p>Italian • Pizza</p>
+
+                <div class="restaurant-meta">
+                    <span>🕒 25 min</span>
+                </div>
+
+                <div class="restaurant-price">
+                    Starting ₹199
+                </div>
+            </div>
+
+        </a>
+
+
+        <!-- BURGER HUB -->
+        <a href="burger-hub.html" class="restaurant-card">
+
+            <img src="images/restaurant2.png" alt="Burger Hub">
+
+            <div class="restaurant-details">
+                <div class="restaurant-title">
+                    <h3>Burger Hub</h3>
+                    <span class="restaurant-rating">⭐ 4.6</span>
+                </div>
+
+                <p>Fast Food • Burgers</p>
+
+                <div class="restaurant-meta">
+                    <span>🕒 20 min</span>
+                </div>
+
+                <div class="restaurant-price">
+                    Starting ₹149
+                </div>
+            </div>
+
+        </a>
+
+
+        <!-- SPICE ROUTE -->
+        <a href="spice-route.html" class="restaurant-card">
+
+            <img src="images/restaurant3.png" alt="Spice Route">
+
+            <div class="restaurant-details">
+                <div class="restaurant-title">
+                    <h3>Spice Route</h3>
+                    <span class="restaurant-rating">⭐ 4.9</span>
+                </div>
+
+                <p>Indian • Biryani</p>
+
+                <div class="restaurant-meta">
+                    <span>🕒 30 min</span>
+                </div>
+
+                <div class="restaurant-price">
+                    Starting ₹179
+                </div>
+            </div>
+
+        </a>
+
+
+        <!-- DRAGON BOWL -->
+        <a href="dragon-bowl.html" class="restaurant-card">
+
+            <img src="images/restaurant4.png" alt="Dragon Bowl">
+
+            <div class="restaurant-details">
+                <div class="restaurant-title">
+                    <h3>Dragon Bowl</h3>
+                    <span class="restaurant-rating">⭐ 4.7</span>
+                </div>
+
+                <p>Chinese • Noodles</p>
+
+                <div class="restaurant-meta">
+                    <span>🕒 25 min</span>
+                </div>
+
+                <div class="restaurant-price">
+                    Starting ₹159
+                </div>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+<!-- RESTAURANTS SECTION END -->
+ <!-- SPECIAL OFFERS START -->
+
+<section class="offers" id="offers">
+
+    <div class="section-heading">
+        <span>DEALS YOU'LL LOVE</span>
+        <h2>Special <span>Offers</span></h2>
+        <p>Enjoy amazing food at amazing prices!</p>
+    </div>
+
+    <div class="offer-container">
+
+        <!-- FIRST OFFER -->
+        <div class="offer-card offer-red">
+            <span class="offer-label">LIMITED TIME</span>
+            <h2>50% OFF</h2>
+            <h3>On Your First Order</h3>
+            <p>Enjoy delicious meals at half the price.</p>
+
+            <div class="coupon-code">
+                <span>CRAVIO50</span>
+                <button onclick="copyCoupon('CRAVIO50')">Copy Code</button>
+            </div>
+
+            <a href="#restaurants">Order Now →</a>
+        </div>
+
+        <!-- SECOND OFFER -->
+        <div class="offer-card offer-orange">
+            <span class="offer-label">WEEKEND SPECIAL</span>
+            <h2>30% OFF</h2>
+            <h3>Weekend Treats</h3>
+            <p>Make your weekends extra delicious.</p>
+
+            <div class="coupon-code">
+                <span>WEEKEND30</span>
+                <button onclick="copyCoupon('WEEKEND30')">Copy Code</button>
+            </div>
+
+            <a href="#restaurants">Explore Deals →</a>
+        </div>
+
+        <!-- THIRD OFFER -->
+        <div class="offer-card offer-dark">
+            <span class="offer-label">SPECIAL DEAL</span>
+            <h2>FREE DELIVERY</h2>
+            <h3>On Orders Above ₹499</h3>
+            <p>More food, less delivery charges!</p>
+
+            <div class="coupon-code">
+                <span>FREEDEL</span>
+                <button onclick="copyCoupon('FREEDEL')">Copy Code</button>
+            </div>
+
+            <a href="#restaurants">Order Now →</a>
+        </div>
+
+    </div>
+
+</section>
+<!-- SPECIAL OFFERS END -->
+ <!-- TESTIMONIALS START -->
+
+<section class="testimonials" id="reviews">
+
+    <div class="section-heading">
+        <span>HAPPY CUSTOMERS</span>
+        <h2>What People <span>Say</span></h2>
+        <p>Our customers make us smile!</p>
+    </div>
+
+    <div class="testimonial-container">
+
+        <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Amazing food and super fast delivery! Everything arrived fresh and delicious."</p>
+
+            <div class="customer">
+                <div class="customer-avatar">A</div>
+                <div>
+                    <h4>Alex Johnson</h4>
+                    <span>Regular Customer</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"I absolutely love the variety of restaurants. Ordering food has never been easier!"</p>
+
+            <div class="customer">
+                <div class="customer-avatar">S</div>
+                <div>
+                    <h4>Sarah Williams</h4>
+                    <span>Food Lover</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Great offers, delicious meals and excellent service. Definitely recommended!"</p>
+
+            <div class="customer">
+                <div class="customer-avatar">R</div>
+                <div>
+                    <h4>Ryan Smith</h4>
+                    <span>Happy Customer</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<section class="contact" id="contact">
+  <div class="section-heading">
+    <span>GET IN TOUCH</span>
+    <h2>Contact <span>Us</span></h2>
+    <p>Have a question or suggestion? We'd love to hear from you!</p>
+  </div>
+
+  <form class="contact-form">
+    <div class="form-group">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="message">Your Message</label>
+      <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+    </div>
+
+    <button type="submit" class="primary-btn">Send Message →</button>
+  </form>
+</section>
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <h2>CRAVIO<span>.</span></h2>
+      <p>Delicious food. Delivered with love.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#restaurants">Restaurants</a>
+      <a href="#offers">Offers</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <p>Instagram</p>
+      <p>Facebook</p>
+      <p>YouTube</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 CRAVIO. All Rights Reserved.</p>
+    <p>Made with ❤️ for food lovers.</p>
+  </div>
+</footer>
+<!-- TESTIMONIALS END -->
+<!-- HERO SECTION END -->
+<!-- NAVBAR END -->
+<script src="global-search.js"></script>
+</body>
+
+</html>

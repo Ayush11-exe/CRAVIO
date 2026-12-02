@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | CRAVIO</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #FFF9F5;
+        }
+
+        .orders-page {
+            padding: 50px 8%;
+            min-height: 75vh;
+        }
+
+        .orders-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .orders-heading h1 {
+            font-size: 36px;
+        }
+
+        .orders-heading span {
+            color: #FF4D4D;
+        }
+
+        .orders-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .order-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px #00000008;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .order-top h3 {
+            color: #FF4D4D;
+        }
+
+        .order-date {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .order-products {
+            padding: 15px 0;
+        }
+
+        .order-product {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 12px 0;
+        }
+
+        .order-product p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .order-bottom {
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .order-status {
+            color: #239b56;
+            font-weight: 600;
+        }
+
+        .order-total {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .empty-orders {
+            text-align: center;
+            background: white;
+            padding: 55px 20px;
+            border-radius: 15px;
+        }
+
+        .empty-orders h2 {
+            margin-bottom: 10px;
+        }
+
+        .empty-orders p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .shop-button {
+            display: inline-block;
+            background: #FF4D4D;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media(max-width: 600px) {
+            .orders-heading h1 {
+                font-size: 28px;
+            }
+
+            .order-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">CRAVIO<span>.</span></div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#restaurants">Restaurants</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+        </ul>
+
+        <a href="index.html" class="nav-btn">Order Again</a>
+    </nav>
+</header>
+
+<main class="orders-page">
+
+    <div class="orders-heading">
+        <h1>My <span>Orders</span></h1>
+        <p>Keep track of all your delicious CRAVIO orders.</p>
+    </div>
+
+    <div class="orders-container" id="orders-container"></div>
+
+</main>
+
+<script>
+    const orders = JSON.parse(localStorage.getItem("cravioOrders")) || [];
+
+    const container = document.getElementById("orders-container");
+
+    if (orders.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-orders">
+                <h2>No Orders Yet 🛍️</h2>
+                <p>Your delicious journey starts with your first order!</p>
+                <a href="index.html" class="shop-button">Explore Restaurants →</a>
+            </div>
+        `;
+
+    } else {
+
+        [...orders].reverse().forEach(order => {
+
+            const card = document.createElement("div");
+            card.className = "order-card";
+
+            const products = (order.items || []).map(item => `
+                <div class="order-product">
+                    <div>
+                        <strong>${item.name}</strong>
+                        <p>${item.size} × ${item.quantity}</p>
+                    </div>
+                    <strong>₹${item.price * item.quantity}</strong>
+                </div>
+            `).join("");
+
+            card.innerHTML = `
+                <div class="order-top">
+                    <div>
+                        <h3>${order.id}</h3>
+                        <span class="order-date">${order.date}</span>
+                    </div>
+                    <span class="order-status">✓ Confirmed</span>
+                </div>
+
+                <div class="order-products">
+                    ${products}
+                </div>
+
+                <div class="order-bottom">
+                    <span>Customer: ${order.name}</span>
+                    <span class="order-total">Total: ₹${order.total}</span>
+                </div>
+            `;
+
+            container.appendChild(card);
+
+        });
+
+    }
+</script>
+
+</body>
+</html>

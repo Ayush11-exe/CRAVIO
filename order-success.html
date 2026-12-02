@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | CRAVIO</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #FFF9F5;
+            min-height: 100vh;
+        }
+
+        .success-container {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .success-card {
+            background: white;
+            max-width: 600px;
+            width: 100%;
+            padding: 45px 35px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 10px 40px #0000000c;
+        }
+
+        .success-icon {
+            width: 85px;
+            height: 85px;
+            background: #e7f9ed;
+            color: #28a745;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 42px;
+            margin: 0 auto 25px;
+        }
+
+        .success-card h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .success-card h1 span {
+            color: #FF4D4D;
+        }
+
+        .success-message {
+            color: #777;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .order-details {
+            background: #FFF9F5;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 12px 0;
+        }
+
+        .order-row span {
+            color: #777;
+        }
+
+        .order-row strong {
+            text-align: right;
+        }
+
+        .success-total {
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+            font-size: 18px;
+        }
+
+        .delivery-note {
+            background: #fff0ed;
+            padding: 15px;
+            border-radius: 10px;
+            color: #d94343;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        .home-button {
+            display: inline-block;
+            background: #FF4D4D;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .home-button:hover {
+            background: #e63e3e;
+            transform: translateY(-2px);
+        }
+
+        @media(max-width: 500px) {
+            .success-card {
+                padding: 30px 20px;
+            }
+
+            .success-card h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">CRAVIO<span>.</span></div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#restaurants">Restaurants</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+        </ul>
+
+        <a href="orders.html" class="nav-btn">View Orders</a>
+    </nav>
+</header>
+
+<main class="success-container">
+
+    <div class="success-card">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Order <span>Confirmed!</span></h1>
+
+        <p class="success-message">
+            Thank you for choosing CRAVIO! Your demo order has been
+            successfully placed. We hope you enjoy every bite!
+        </p>
+
+        <div class="order-details">
+
+            <div class="order-row">
+                <span>Order ID</span>
+                <strong id="order-id">CRV-000000</strong>
+            </div>
+
+            <div class="order-row">
+                <span>Customer</span>
+                <strong id="customer-name">Customer</strong>
+            </div>
+
+            <div class="order-row">
+                <span>Items</span>
+                <strong id="item-count">0 items</strong>
+            </div>
+
+            <div class="order-row">
+                <span>Delivery Fee</span>
+                <strong>₹30</strong>
+            </div>
+
+            <div class="order-row success-total">
+                <span>Total Paid</span>
+                <strong id="order-total">₹0</strong>
+            </div>
+
+        </div>
+
+        <div class="delivery-note">
+            🛵 Estimated delivery: 30–45 minutes
+        </div>
+
+        <a href="index.html" class="home-button">
+            Back to Homepage →
+        </a>
+
+    </div>
+
+</main>
+
+<script>
+    const order = JSON.parse(localStorage.getItem("cravioLastOrder"));
+
+    if (order) {
+        document.getElementById("order-id").textContent = order.id;
+        document.getElementById("customer-name").textContent = order.name;
+        document.getElementById("item-count").textContent = order.itemCount + " items";
+        document.getElementById("order-total").textContent = "₹" + order.total;
+    } else {
+        document.querySelector(".success-card").innerHTML = `
+            <div class="success-icon">✓</div>
+            <h1>Welcome to <span>CRAVIO!</span></h1>
+            <p class="success-message">Your order confirmation will appear here after checkout.</p>
+            <a href="index.html" class="home-button">Back to Homepage →</a>
+        `;
+    }
+</script>
+
+</body>
+</html>
